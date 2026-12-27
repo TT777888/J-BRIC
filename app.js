@@ -1,5 +1,7 @@
 'use strict';
 const glyphs={
+ layers:'<path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+ move:'<path d="M12 2v20m-3-17 3-3 3 3M9 19l3 3 3-3M2 12h20M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
  search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/>',plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',fit:'<path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3.5"/>',
  places:'<path d="M4 18 10 4h1l6 14M7 13h7M18 9h3m-3 4h3m-1 4h1"/>',
  share:'<path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/>',
@@ -69,7 +71,8 @@ function ends(k){
 }
 function refresh(){
  document.documentElement.lang=lang?'ja':'en';
- $('about').textContent=T('What is J-BRIC?','J-BRICとは');$('browse').textContent=T('Subindices & indicators','分野と個別指標');
+ $('guide').textContent=T('How to use','使い方');
+ $('about').textContent=T('About JBRIC','JBRICとは');$('browse').textContent=T('Subindices & indicators','分野と個別指標');
  $('search').innerHTML='<span>'+T('Search','検索')+'</span>'+icon('search');
  $('language').textContent=innerWidth<=800?T('EN','JA'):T('ENGLISH','日本語');
  $('mobile').innerHTML=icon('menu');
@@ -97,7 +100,21 @@ function panel(id){
    s+='</div>'
   }s+='</div>'
  }else if(id==='about'){
-  s='<div class="about"><div class="intro"><p>'+T('What is J-BRIC?','J-BRICとは')+'</p><button class="pill" data-open="browse">'+T('Explore the indicators','指標を見る')+icon('arrow')+'</button></div><div><h3>01　'+T('The index','指標の概要')+'</h3><p>'+T('J-BRIC maps the resources communities in Japan can draw on to prepare for and recover from disasters. The 2020 edition covers 1,889 municipalities and wards.','J-BRICは、日本の地域が災害への備えや復旧・復興に活用できる資源を可視化します。2020年版は全国1,889市区町村を対象としています。')+'</p><p>'+T('This research map does not show hazard exposure, current conditions or evacuation routes.','災害の危険度、現在の状況、避難経路を示す地図ではありません。')+'</p></div><div><h3>02　'+T('Reading the map','地図の見方')+'</h3><p>'+T('Choose a layer, then select a place to see its score. Green indicates a higher resilience class and purple a lower one. Gray areas are outside the study.','指標を選び、地域をクリックすると数値を確認できます。緑ほど高く、紫ほど低い階級です。灰色は対象外です。')+'</p><p>'+T('Each subindex averages its normalized indicators. The four subindices are added to form the overall score.','正規化した各指標の平均が分野別得点です。4分野の得点を足すと総合得点になります。')+'</p><button class="pill" data-open="credits">'+T('Methods & sources','方法・出典')+icon('arrow')+'</button></div></div>'
+  s='<div class="about"><div class="intro"><p>'+T('About JBRIC','JBRICとは')+'</p><button class="pill" data-open="browse">'+T('Explore the indicators','指標を見る')+icon('arrow')+'</button></div><div><h3>01　'+T('The index','指標の概要')+'</h3><p>'+T('JBRIC maps the resources communities in Japan can draw on to prepare for and recover from disasters. The 2020 edition covers 1,889 municipalities and wards.','JBRICは、日本の地域が災害への備えや復旧・復興に活用できる資源を可視化します。2020年版は全国1,889市区町村を対象としています。')+'</p><p>'+T('This research map does not show hazard exposure, current conditions or evacuation routes.','災害の危険度、現在の状況、避難経路を示す地図ではありません。')+'</p></div><div><h3>02　'+T('Reading the map','地図の見方')+'</h3><p>'+T('Choose a layer, then select a place to see its score. Green indicates a higher resilience class and purple a lower one. Gray areas are outside the study.','指標を選び、地域をクリックすると数値を確認できます。緑ほど高く、紫ほど低い階級です。灰色は対象外です。')+'</p><p>'+T('Each subindex averages its normalized indicators. The four subindices are added to form the overall score.','正規化した各指標の平均が分野別得点です。4分野の得点を足すと総合得点になります。')+'</p><button class="pill" data-open="credits">'+T('Methods & sources','方法・出典')+icon('arrow')+'</button></div></div>'
+ }else if(id==='guide'){
+  const instructions=[
+   ['layers',T('Choose a map','地図を選ぶ'),T('Use the tabs to switch between the overall score and four subindices. Open Subindices & indicators to explore all 29 indicators.','上のタブで総合と4分野を切り替えます。「分野と個別指標」から29の指標を選べます。'),'browse',T('Explore indicators','指標を選ぶ')],
+   ['search',T('Find a place','地域を探す'),T('Select a municipality on the map or search by name in English or Japanese, prefecture, or five-digit code. Compare its value with the national mean.','地図を押すか、日本語・英語の地名や5桁の市区町村コードで検索します。選んだ地域の数値と全国平均を比較できます。'),'search',T('Search the map','地名を検索')],
+   ['info',T('Read the colors','色の意味を確認する'),T('Green means higher resilience, purple means lower resilience, and gray marks areas outside the study. Select a color to highlight that class. Select it again to clear.','緑はレジリエンスが高い地域、紫は低い地域、灰色は対象外です。凡例の色を押すと該当する地域が強調され、もう一度押すと元に戻ります。'),'info',T('See class breaks','階級の境界を見る')]
+  ];
+  s='<div class="guide"><h2>'+T('How to use the map','地図の使い方')+'</h2><div class="steps">'+instructions.map(([symbol,title,copy,dest,link])=>
+   '<section><h3>'+icon(symbol)+title+'</h3><p>'+copy+'</p><button data-open="'+dest+'">'+link+icon('arrow')+'</button></section>'
+  ).join('')+'</div><div class="moves">'+[
+   ['move',T('Drag to pan. Scroll, pinch or use + and − to zoom.','ドラッグで移動。スクロール、ピンチ、＋／−で拡大・縮小できます。')],
+   ['fit',T('Reset the view to see Japan. Select the Okinawa inset to zoom in.','全国表示に戻します。沖縄の小窓を押すと沖縄周辺を拡大できます。')],
+   ['places',T('Show or hide place names.','地名の表示を切り替えます。')],
+   ['share',T('Copy a link to this view on the published site.','公開サイトで現在の表示を共有するリンクをコピーします。')]
+  ].map(([symbol,label])=>'<div>'+icon(symbol)+'<span>'+label+'</span></div>').join('')+'</div></div>'
  }else if(id==='info'){
   s='<div class="narrow"><span class="label">'+m.id+'　/　2020</span><h2>'+nameOf(layer)+'</h2><p>'+m.desc[lang]+'</p><p>'+T('National mean','全国平均')+' <b>'+val(m.mean)+'</b>　'+T('Median','中央値')+' <b>'+val(m.median)+'</b></p>';
   if(m.rev)s+='<p>'+T('Lower values correspond to a higher resilience class for this indicator.','この指標では原値が小さいほど得点が高くなります。')+'</p>';
@@ -109,15 +126,15 @@ function panel(id){
   }
   s+='<p class="faint">'+T('Exact map breaks are shown above. The map legend rounds these for display. Select a color on the map key to isolate a class.','上表はQGISに設定した境界です。地図の凡例は丸めて表示します。色を押すと階級を絞り込めます。')+'</p><button class="pill" data-open="credits">'+T('Methods & sources','方法・出典')+icon('arrow')+'</button></div>'
  }else if(id==='credits'){
-  s='<div class="narrow"><h2>'+T('Methods & sources','方法・出典')+'</h2><p>'+T('J-BRIC · 2020 edition. Scores and class breaks come from the five J-BRIC QGIS projects. The reference population is from 2020. Some indicators use other years, estimates or shared city-level values. The results describe baseline resources and do not guarantee recovery outcomes.','J-BRIC 2020年版。研究用の5つのQGISプロジェクトと元データを使用。基準人口は2020年。一部の指標は別年次、推定値、市単位の共通値を含みます。得点は実際の復旧・復興を保証しません。')+'</p><p>'+T('Overall, social, economic and housing scores use the mean ±0.5 and ±1.5 standard deviations. The community subindex uses the corresponding percentiles (about 6.68, 30.85, 69.15 and 93.32). Individual indicators have their own cutoffs. Each area has equal weight.','総合・社会・経済・住宅は平均±0.5σ・±1.5σ、地域協働はこれに対応する分位点（約6.68、30.85、69.15、93.32パーセンタイル）を使用。個別指標は各指標の区分を適用。1地域を等しく扱います。')+'</p><p>'+T('Seven municipalities in Fukushima were excluded from the analysis following displacement after the nuclear accident.','原発事故後の避難の影響を考慮し福島県内の指定7町村を除外しています。')+'</p><p>'+T('Boundaries adapted and simplified from ','境界は')+'<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_4.html" rel="noopener" target="_blank">'+T('National Land Numerical Information, Administrative Areas (N03, 2020), Ministry of Land, Infrastructure, Transport and Tourism, Japan','国土交通省 国土数値情報（行政区域データ、2020年）')+'</a>'+T('.','を加工・簡略化して作成。')+'</p><p class="faint">DM Sans & IBM Plex Mono · SIL Open Font License</p></div>'
+  s='<div class="narrow"><h2>'+T('Methods & sources','方法・出典')+'</h2><p>'+T('JBRIC · 2020 edition. Scores and class breaks come from the five JBRIC QGIS projects. The reference population is from 2020. Some indicators use other years, estimates or shared city-level values. The results describe baseline resources and do not guarantee recovery outcomes.','JBRIC 2020年版。研究用の5つのQGISプロジェクトと元データを使用。基準人口は2020年。一部の指標は別年次、推定値、市単位の共通値を含みます。得点は実際の復旧・復興を保証しません。')+'</p><p>'+T('Overall, social, economic and housing scores use the mean ±0.5 and ±1.5 standard deviations. The community subindex uses the corresponding percentiles (about 6.68, 30.85, 69.15 and 93.32). Individual indicators have their own cutoffs. Each area has equal weight.','総合・社会・経済・住宅は平均±0.5σ・±1.5σ、地域協働はこれに対応する分位点（約6.68、30.85、69.15、93.32パーセンタイル）を使用。個別指標は各指標の区分を適用。1地域を等しく扱います。')+'</p><p>'+T('Seven municipalities in Fukushima were excluded from the analysis following displacement after the nuclear accident.','原発事故後の避難の影響を考慮し福島県内の指定7町村を除外しています。')+'</p><p>'+T('Boundaries adapted and simplified from ','境界は')+'<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_4.html" rel="noopener" target="_blank">'+T('National Land Numerical Information, Administrative Areas (N03, 2020), Ministry of Land, Infrastructure, Transport and Tourism, Japan','国土交通省 国土数値情報（行政区域データ、2020年）')+'</a>'+T('.','を加工・簡略化して作成。')+'</p><p class="faint">DM Sans & IBM Plex Mono · SIL Open Font License</p></div>'
  }else if(id==='search'){
-  s='<div class="narrow"><label class="hstack lookup">'+icon('search')+'<input id="query" type="search" autocomplete="off" placeholder="'+T('Municipality, prefecture or code','市区町村・都道府県・5桁コード')+'"></label><div id="matches"></div></div>'
+  s='<div class="narrow"><label class="hstack lookup">'+icon('search')+'<input id="query" type="search" autocomplete="off" aria-label="'+T('Search for a municipality','市区町村の検索')+'" placeholder="'+T('Municipality, prefecture or code','市区町村・都道府県・5桁コード')+'"></label><div id="matches"></div></div>'
  }else if(id==='mobile'){
-  s=['about','browse','search','credits'].map(a=>'<button class="opt" data-open="'+a+'">'+$(a).textContent+icon('arrow')+'</button>').join('')
+  s=['about','browse','guide','search','credits'].map(a=>'<button class="opt" data-open="'+a+'">'+$(a).textContent+icon('arrow')+'</button>').join('')
  }else if(id==='language')s='<div class="narrow"><button class="opt" data-lang="0">English '+(!lang?'✓':'')+'</button><button class="opt" data-lang="1">日本語 '+(lang?'✓':'')+'</button></div>';
  q.innerHTML=cross+s;
  if(id==='search'){
-  const f=$('query');f.oninput=match;f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.length)selectCity(results[Math.max(0,pointer)]);if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();pointer=Math.max(0,Math.min(results.length-1,pointer+(e.key==='ArrowDown'?1:-1)));showMatches();q.querySelector('.focus')?.scrollIntoView({block:'nearest'})}};
+  const f=$('query');f.oninput=match;f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.length)selectCity(results[Math.max(0,pointer)]);if(results.length&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();pointer=Math.max(0,Math.min(results.length-1,pointer+(e.key==='ArrowDown'?1:-1)));showMatches();q.querySelector('.focus')?.scrollIntoView({block:'nearest'})}};
   match();f.focus()
  }
 }
@@ -129,9 +146,10 @@ function matchRank(c,q){
 }
 function match(){
  const q=norm($('query').value);pointer=-1;
- results=q?popCodes.filter(c=>index[c].includes(q)).sort((a,b)=>matchRank(b,q)-matchRank(a,q)).slice(0,120):['13101','27127','01101','40132','29201','47201'].filter(c=>data[c]);showMatches()
+ results=q?popCodes.filter(c=>index[c].includes(q)).sort((a,b)=>matchRank(b,q)-matchRank(a,q)).slice(0,120):[];showMatches()
 }
 function showMatches(){
+ if(!norm($('query').value)){$('matches').replaceChildren();return}
  $('matches').innerHTML=results.length?results.map((c,i)=>'<button class="opt '+(pointer==i?'focus':'')+'" data-code="'+c+'"><div>'+city(c)+' <span>'+pref(c)+'</span></div><span>'+city(c,1-lang)+' · '+c+'</span></button>').join(''):'<p>'+T('No matches. Try a shorter name or a five-digit code.','該当なし。短い地名か5桁のコードを入力してください。')+'</p>'
 }
 async function share(){
@@ -144,16 +162,15 @@ document.addEventListener('click',e=>{
  const d=b.dataset;if('close' in d)closePanel();else if(d.open)panel(d.open);else if(d.layer!=null)changeLayer(+d.layer);else if(d.code)selectCity(d.code);else if(d.lang!=null){lang=+d.lang;closePanel();refresh();writeURL()}
 });
 $('shade').onclick=closePanel;
-$('language').onclick=()=>panel('language');
 $('plus').onclick=()=>zoom(1.65);$('minus').onclick=()=>zoom(1/1.65);
 function reset(){deselect();filter=preview=0;legend();fly(...home(),true)}
 $('fit').onclick=reset;$('share').onclick=share;$('places').onclick=()=>{withNames=!withNames;$('places').classList.toggle('on',!withNames);paint()};
 $('home').onclick=()=>{changeLayer(0);reset()};
 $('islands').onclick=()=>{
  const mobile=W<=800&&innerHeight>545;
- const width=mobile?W:W-415;
+ const width=mobile?W:W-Math.min(W*.38,415);
  const ns=Math.min(width/6.95,(H-(mobile?175:35))/5.45);
- fly(mx(126.5)-(mobile?0:196)/ns,my(26.28)+(mobile?40:0)/ns,ns);
+ fly(mx(126.5)-(W-width)*.47/ns,my(26.28)-(mobile?60:0)/ns,ns);
 };
 window.onkeydown=e=>{if(e.key==='Escape'){if(activePanel)closePanel();else if(selected)deselect();else{filter=0;legend();paint()}}if(e.key==='/'&&!activePanel){e.preventDefault();panel('search')}};
 window.onresize=()=>{resize();$('language').textContent=innerWidth<=800?T('EN','JA'):T('ENGLISH','日本語')};

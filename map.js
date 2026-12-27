@@ -76,10 +76,10 @@ function base(c,w,h,x,y,s,insetMode=false){
 function labelMap(){
  const k=S/homeScale,sm=W<720;
  const coords=(a,b)=>[(a-X)*S+W/2,(b-Y)*S+H/2];
- const occupied=[];
- if(!$('controls').hidden){
-  const r=$('controls').getBoundingClientRect(),top=canvas.getBoundingClientRect().top;
-  occupied.push([r.left-5,r.top-top-4,r.right+4,r.bottom-top+5]);
+ const occupied=[],top=canvas.getBoundingClientRect().top;
+ for(const id of ['controls','islands','legend','detail']){
+  const r=$(id).getBoundingClientRect();
+  if(r.width)occupied.push([r.left-5,r.top-top-4,r.right+4,r.bottom-top+5]);
  }
  function label(txt,a,b,side,font,majorCity){
   const [x,y]=coords(a,b);if(x<0||y<0||x>W||y>H)return;
@@ -98,7 +98,10 @@ function labelMap(){
   ctx.font='400 '+(sm?10:13)+'px "Plex Mono",monospace';ctx.fillStyle='#738e99';ctx.textAlign='center';ctx.textBaseline='middle';
   for(const e of txts){
    let [x,y]=coords(mx(e[2]),my(e[3]));let t=e[lang].toUpperCase().split('').join(lang?'  ':' ');
-   if(sm&&k<1.5)t=e[lang];if(y>20&&y<H-30&&ctx.measureText(t).width/2+12<Math.min(x,W-x))ctx.fillText(t,x,y)
+   if(sm&&k<1.5)t=e[lang];
+   const half=ctx.measureText(t).width/2;
+   if(occupied.some(r=>x-half<r[2]&&x+half>r[0]&&y-10<r[3]&&y+10>r[1]))continue;
+   if(y>20&&y<H-30&&half+12<Math.min(x,W-x))ctx.fillText(t,x,y)
   }
  }
  if(k<15)for(const [en,ja,a,b,side,z] of major){
@@ -113,34 +116,31 @@ function labelMap(){
  }
 }
 function draw(){
- drawId=0;base(ctx,W,H,X,Y,S);labelMap();
- const el=$('islands');el.hidden=S>homeScale*1.15||!!selected;
+ drawId=0;base(ctx,W,H,X,Y,S);
+ const el=$('islands');el.hidden=S>homeScale*1.15||!!selected;labelMap();
  if(!el.hidden){
   const w=inset.clientWidth,h=inset.clientHeight;
   inset.width=Math.round(w*dpr);inset.height=Math.round(h*dpr);
   base(inset.getContext('2d'),w,h,mx(126.6),my(25.8),Math.min(w/6.8,h/4.2),true)
  }
- const km=111.195*Math.cos((38-Y)*Math.PI/180)/(.84*S),limit=km*(W<600?52:86);
- const len=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].filter(q=>q<limit).pop()||.1;
+ const km=111.195*Math.cos((38-Y)*Math.PI/180)/(.84*S),limit=km*(W<600?65:86);
+ const len=[.1,.2,.25,.5,1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000].filter(q=>q<limit).pop()||.1;
  $('scale').style.width=len/km+'px';$('scale').textContent=len<1?len*1000+' m':len+' km';
 }
 function paint(){if(!drawId)drawId=requestAnimationFrame(draw)}
 function home(){
  const mobile=W<=800&&innerHeight>545;
- const legendRight=Math.min(68,W*.034)+Math.min(386,W*.45);
- const nudge=legendRight+22+homeScale*7.55-W/2;
- const top=!mobile&&(nudge>W*.088||W/2-nudge-9.2*homeScale<78);
- $('legend').classList.toggle('upper',top);
- const dx=mobile?-homeScale*.42:top?-Math.max(0,9.2*homeScale+80-W/2):Math.max(0,nudge);
- return [mx(137.55)-dx/homeScale,my(38.07)+(mobile?36:6)/homeScale,homeScale]
+ const dx=mobile?-homeScale*.42:-Math.max(0,9.2*homeScale+80-W/2);
+ const drop=mobile?(W>=620?40:62):-6;
+ return [mx(137.55)-dx/homeScale,my(38.07)-drop/homeScale,homeScale]
 }
 function resize(){
  W=canvas.clientWidth;H=canvas.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  cancelAnimationFrame(anim);
  const mobile=W<=800&&innerHeight>545;
- const old=homeScale;homeScale=Math.max(5,Math.min((W-(mobile?18:158))/16.6,(H-(mobile?190:38))/15.6));
- if(viewSet&&selected&&old){home();center(selected);return}
+ const old=homeScale;homeScale=Math.max(5,Math.min((W-(mobile?18:158))/16.6,(H-(mobile?(W>=620?154:188):38))/15.6));
+ if(viewSet&&selected&&old){center(selected);return}
  if(!viewSet||!old)[X,Y,S]=home();else S=Math.max(S*homeScale/old,homeScale*.59);
  paint()
 }

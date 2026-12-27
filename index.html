@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>J-BRIC — Japan Resilience Maps</title>
+<title>JBRIC — Japan Resilience Maps</title>
 <meta name="description" content="Explore 29 indicators of disaster resilience across 1,889 municipalities and wards in Japan. 2020 edition.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2327192b' rx='5'/%3E%3Cpath d='M25 8v17a7 7 0 0 1-14 0' fill='none' stroke='%23fcf7e6' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2325282c' rx='5'/%3E%3Cpath d='M25 8v17a7 7 0 0 1-14 0' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-<button class="brand" id="home" aria-label="J-BRIC home">J<span>–</span>BRIC</button>
+<button class="brand" id="home" aria-label="JBRIC home">JBRIC</button>
 <nav>
-<button id="about" data-open="about" aria-expanded="false">What is J-BRIC?</button>
+<button id="about" data-open="about" aria-expanded="false">About JBRIC</button>
 <button id="browse" data-open="browse" aria-expanded="false">Subindices &amp; indicators</button>
+<button id="guide" data-open="guide" aria-expanded="false">How to use</button>
 <button id="search" data-open="search" aria-expanded="false" aria-label="Search"></button>
-<button id="language" aria-label="Change language"></button>
+<button id="language" aria-expanded="false" data-open="language" aria-label="Change language"></button>
 <button id="mobile" data-open="mobile" aria-label="Menu" aria-expanded="false"></button>
 </nav>
 </header>
@@ -25,16 +26,16 @@
 </div>
 <main>
 <canvas id="map" tabindex="0" aria-label="Japan resilience map. Use arrow keys to move and plus or minus to zoom. Search to select a municipality."></canvas>
+<aside id="legend"></aside>
 <div id="controls"><div><button id="plus"></button><button id="minus"></button></div><div><button id="fit"></button><button id="places"></button></div><div><button id="share"></button></div></div>
 <div id="hint" hidden></div>
 <button id="islands"><canvas id="inset"></canvas><span></span></button>
-<aside id="legend"></aside>
 <div id="scale"></div>
 <button id="credits" data-open="credits"></button>
 <div id="toast" role="status" hidden></div>
 <div id="tip" hidden></div>
 <section id="detail" hidden></section>
-<div id="loading">J–BRIC &nbsp; / &nbsp; Loading Japan…</div>
+<div id="loading">JBRIC &nbsp; / &nbsp; Loading Japan…</div>
 </main>
 <div id="shade" hidden></div>
 <section id="panel" hidden></section>
