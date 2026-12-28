@@ -144,11 +144,11 @@ function panel(id){
   for(let i=0;i<5;i++){
    const k=m.rev?5-i:i+1;
    const range=classRange(m,cuts,i);
-   s+='<div class="rank">'+dot(k)+cls(k)+'<span style="font:12px var(--mono)">'+range+'</span><span>'+num(m.counts[k-1])+'</span></div>'
+   s+='<div class="rank">'+dot(k)+cls(k)+'<span style="font:12px var(--font)">'+range+'</span><span>'+num(m.counts[k-1])+'</span></div>'
   }
   s+='<p class="faint">'+T('The map key shows rounded values. Select a color to highlight that class.','地図の目盛りは表示用に丸めています。凡例の色を選ぶと、その階級の地域を強調表示できます。')+'</p><button class="pill" data-open="credits">'+T('Methods & sources','方法・出典')+icon('arrow')+'</button></div>'
  }else if(id==='credits'){
-  s='<div class="narrow"><h2>'+T('Methods & sources','方法・出典')+'</h2><p>'+T('J-BRIC · 2020 edition. Scores and class breaks come from the five J-BRIC QGIS projects. The reference population is from 2020. Some indicators use other years, estimates or shared city-level values. The results describe baseline resources and do not guarantee recovery outcomes.','J-BRIC 2020年版。研究用の5つのQGISプロジェクトと元データを使用。基準人口は2020年。一部の指標は別年次、推定値、市単位の共通値を含みます。得点は実際の復旧・復興を保証しません。')+'</p><p>'+T('Overall, social, economic and housing scores use the mean ±0.5 and ±1.5 standard deviations. The community subindex uses the corresponding percentiles (about 6.68, 30.85, 69.15 and 93.32). Individual indicators have their own cutoffs. Each area has equal weight.','総合・社会・経済・住宅は平均±0.5σ・±1.5σ、地域協働はこれに対応する分位点（約6.68、30.85、69.15、93.32パーセンタイル）を使用。個別指標は各指標の区分を適用。1地域を等しく扱います。')+'</p><p>'+T('Seven municipalities in Fukushima were excluded from the analysis following displacement after the nuclear accident.','原発事故後の避難の影響を考慮し福島県内の指定7町村を除外しています。')+'</p><p>'+T('Boundaries adapted and simplified from ','市区町村の境界は、')+'<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_4.html" rel="noopener" target="_blank">'+T('National Land Numerical Information, Administrative Areas (N03, 2020), Ministry of Land, Infrastructure, Transport and Tourism, Japan','国土交通省の「国土数値情報（行政区域データ、2020年）」')+'</a>'+T('.','を加工・簡略化して作成しました。')+'</p><p class="faint">DM Sans & IBM Plex Mono · SIL Open Font License</p></div>'
+  s='<div class="narrow"><h2>'+T('Methods & sources','方法・出典')+'</h2><p>'+T('J-BRIC · 2020 edition. Scores and class breaks come from the five J-BRIC QGIS projects. The reference population is from 2020. Some indicators use other years, estimates or shared city-level values. The results describe baseline resources and do not guarantee recovery outcomes.','J-BRIC 2020年版。研究用の5つのQGISプロジェクトと元データを使用。基準人口は2020年。一部の指標は別年次、推定値、市単位の共通値を含みます。得点は実際の復旧・復興を保証しません。')+'</p><p>'+T('Overall, social, economic and housing scores use the mean ±0.5 and ±1.5 standard deviations. The community subindex uses the corresponding percentiles (about 6.68, 30.85, 69.15 and 93.32). Individual indicators have their own cutoffs. Each area has equal weight.','総合・社会・経済・住宅は平均±0.5σ・±1.5σ、地域協働はこれに対応する分位点（約6.68、30.85、69.15、93.32パーセンタイル）を使用。個別指標は各指標の区分を適用。1地域を等しく扱います。')+'</p><p>'+T('Seven municipalities in Fukushima were excluded from the analysis following displacement after the nuclear accident.','原発事故後の避難の影響を考慮し福島県内の指定7町村を除外しています。')+'</p><p>'+T('Boundaries adapted and simplified from ','市区町村の境界は、')+'<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_4.html" rel="noopener" target="_blank">'+T('National Land Numerical Information, Administrative Areas (N03, 2020), Ministry of Land, Infrastructure, Transport and Tourism, Japan','国土交通省の「国土数値情報（行政区域データ、2020年）」')+'</a>'+T('.','を加工・簡略化して作成しました。')+'</p><p class="faint">Ubuntu · Ubuntu Font Licence 1.0<br>Noto Sans JP · SIL Open Font License 1.1</p></div>'
  }else if(id==='search'){
   s='<div class="narrow"><label class="hstack lookup">'+icon('search')+'<input id="query" type="search" autocomplete="off" aria-label="'+T('Search for a municipality','市区町村の検索')+'" placeholder="'+T('Municipality, prefecture or code','市区町村・都道府県・5桁コード')+'"></label><div id="matches"></div></div>'
  }else if(id==='mobile'){
@@ -206,6 +206,8 @@ function init(){
   if(v.length===3&&v.every(Number.isFinite)){viewSet=true;setView(v[0],v[1],v[2]*homeScale)}
   if(/^[1-5]$/.test(s.get('class'))){filter=Number(s.get('class'));legend()}
  }
+ // Redraw canvas labels after the Japanese and Latin fonts become available.
+ document.fonts.addEventListener('loadingdone',paint);
  document.fonts.ready.then(paint)
 }
 init()

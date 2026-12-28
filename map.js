@@ -73,6 +73,8 @@ function base(c,w,h,x,y,s,insetMode=false){
  }
  c.restore();
 }
+// Keep the canvas labels in the same typeface as the rest of the map.
+const labelFace=getComputedStyle(document.body).fontFamily;
 function labelMap(){
  const k=S/homeScale,sm=W<720;
  const coords=(a,b)=>[(a-X)*S+W/2,(b-Y)*S+H/2];
@@ -95,7 +97,7 @@ function labelMap(){
  if(!withNames)return;
  if(k<3.5){
   const txts=[['Sea of Japan','日本海',134.3,38.9],['Pacific Ocean','太平洋',143.25,32.65],['Sea of Okhotsk','オホーツク海',147.25,46.4],['East China Sea','東シナ海',125.5,29.8]];
-  ctx.font='400 '+(sm?10:13)+'px "Plex Mono",monospace';ctx.fillStyle='#738e99';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='400 '+(sm?10:13)+'px '+labelFace;ctx.fillStyle='#738e99';ctx.textAlign='center';ctx.textBaseline='middle';
   for(const e of txts){
    let [x,y]=coords(mx(e[2]),my(e[3]));let t=e[lang].toUpperCase().split('').join(lang?'  ':' ');
    if(sm&&k<1.5)t=e[lang];
@@ -107,12 +109,12 @@ function labelMap(){
  if(k<15)for(const [en,ja,a,b,side,z] of major){
   if(k+.001<z||sm&&k<1.2&&['Kochi','Kanazawa','Nagoya','Kagoshima'].includes(en))continue;
   const fs=(en=='Tokyo'?16:13)+(sm?-2:0);
-  label(lang?ja:en,mx(a),my(b),side,'600 '+fs+'px "DM Sans",sans-serif',true)
+  label(lang?ja:en,mx(a),my(b),side,'600 '+fs+'px '+labelFace,true)
  }
  if(k>2.8)for(const [en,ja,x,y,p,code] of cities){
   if(!lang&&k<15&&(en.endsWith(' Ward')||major.some(v=>v[0]==en)))continue;
   if(p<90000&&k<4.5||p<30000&&k<7||p<10000&&k<10)continue;
-  label(lang?ja:en,x,y,1,'500 12px "DM Sans",sans-serif',false)
+  label(lang?ja:en,x,y,1,'500 12px '+labelFace,false)
  }
 }
 function draw(){
