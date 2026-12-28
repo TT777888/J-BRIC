@@ -211,7 +211,7 @@ header{height:var(--head);background:var(--charcoal);color:#fff;justify-content:
 header button:hover,header button:focus-visible{color:#fff}
 header button:focus-visible{outline-color:#d6b6ff}
 .brand{font-size:33px;letter-spacing:-.045em;font-weight:600;line-height:1.25}
-nav{height:100%;gap:clamp(22px,3.7vw,76px)}
+nav{height:100%;gap:clamp(20px,3.2vw,66px)}
 nav button{height:100%;font-size:17px;gap:10px;letter-spacing:-.25px;position:relative}
 nav button[aria-expanded=true]:before,nav button:hover:before{content:"";position:absolute;bottom:14px;height:2px;left:0;right:17px;background:#c8a6fb}
 #search:before,#mobile:before{right:0}
@@ -272,8 +272,8 @@ main{position:relative;overflow:hidden;flex:1;min-height:0}
 .headrow .label{margin:0}
 /* Optically center the municipality between the prefecture and population.
    Allow for the 28px close button and for the different Latin and Japanese baselines. */
-#detail h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:6px 0 11px}
-html[lang=ja] #detail h2{margin-block:8.5px}
+#detail h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:3px 0 8px}
+html[lang=ja] #detail h2{margin-block:5.5px}
 #detail small,.faint{color:var(--muted);font-size:13px}
 #detail .result{margin:16px 0;padding:14px 0;border:solid #e2dfe3;border-width:1px 0}
 .result b{font-size:30px;line-height:1.17;font-weight:500;letter-spacing:-1px}
@@ -307,9 +307,9 @@ html[lang=ja] #detail h2{margin-block:8.5px}
 .opt span{font:13px var(--font);color:#625e67}
 .opt.focus{color:var(--lilac);background:#fff9}
 #loading{position:absolute;inset:0;background:var(--paper);display:grid;place-items:center;font:17px var(--font)}
-@media(max-width:1080px){.mega{grid-template-columns:repeat(4,1fr)}.mega .intro{grid-column:1/-1;display:flex;align-items:center;gap:30px}.mega .intro p{margin:0;max-width:60%}nav{gap:24px}nav button{font-size:15px}.picker{width:30vw;min-width:280px;padding-left:22px}.brand{font-size:28px}#legend{width:390px}.about{gap:3vw}}
-@media(max-width:800px){:root{--head:57px;--bar:94px;--pad:16px}.brand{font-size:26px}#about,#browse,#guide,#search span,#language:after{display:none}#language{font-size:13px}#mobile{display:flex}nav{gap:18px}.toolbar{display:block}.picker{width:100%;height:54px;border:0;padding:0 15px}#current{font-size:18px}#current small{font-size:9px;margin-bottom:2px}#tabs{height:40px;border-top:1px solid #e4e1e3}#tabs button{font-size:12px;letter-spacing:-.015em;padding:2px}#tabs button.active{box-shadow:inset 0 -3px var(--lilac)}#controls{right:11px;top:12px;gap:6px}#controls button{width:35px;height:35px}#controls svg{width:19px;height:19px}#legend{top:12px;left:12px;width:min(calc(100% - 24px),380px);padding:12px 15px 10px}.legendtop{margin-bottom:7px}.ticks{font-size:10px;margin:3px 0 0;height:12px}.ends{font-size:12px}#swatches button{height:13px}#islands{bottom:33px;right:12px;width:124px;height:78px}#islands span{font-size:11px;top:5px;left:7px}#credits{right:12px;font-size:9px}#scale{font-size:9px}#panel{padding:40px 22px 25px}.mega,.about{display:block}.mega .intro{display:block}.mega .intro p{max-width:none;margin:0 0 14px}.mega h3,.about h3{margin:30px 0 17px}.item{font-size:16px}.opt span{font-size:11px}#query{font-size:17px}.pill{font-size:15px;padding:11px 20px}#detail{bottom:14px;top:auto;left:12px;max-height:55%;width:calc(100% - 24px);padding:14px 18px}#detail h2{font-size:22px;margin:2px 0 6px}
-html[lang=ja] #detail h2{margin-block:4px}#detail .result{margin:10px 0;padding:9px 0}.result b{font-size:23px}.rank{padding:4px 0}#tip{display:none}#toast,#hint{font-size:12px;width:max-content}#detail:not([hidden])~*{visibility:hidden}}
+@media(max-width:1080px){.mega{grid-template-columns:repeat(4,1fr)}.mega .intro{grid-column:1/-1;display:flex;align-items:center;gap:30px}.mega .intro p{margin:0;max-width:60%}nav{gap:21px}nav button{font-size:15px}.picker{width:30vw;min-width:280px;padding-left:22px}.brand{font-size:28px}#legend{width:390px}.about{gap:3vw}}
+@media(max-width:800px){:root{--head:57px;--bar:94px;--pad:16px}.brand{font-size:26px}#about,#browse,#guide,#search span,#language:after{display:none}#language{font-size:13px}#mobile{display:flex}nav{gap:18px}.toolbar{display:block}.picker{width:100%;height:54px;border:0;padding:0 15px}#current{font-size:18px}#current small{font-size:9px;margin-bottom:2px}#tabs{height:40px;border-top:1px solid #e4e1e3}#tabs button{font-size:12px;letter-spacing:-.015em;padding:2px}#tabs button.active{box-shadow:inset 0 -3px var(--lilac)}#controls{right:11px;top:12px;gap:6px}#controls button{width:35px;height:35px}#controls svg{width:19px;height:19px}#legend{top:12px;left:12px;width:min(calc(100% - 24px),380px);padding:12px 15px 10px}.legendtop{margin-bottom:7px}.ticks{font-size:10px;margin:3px 0 0;height:12px}.ends{font-size:12px}#swatches button{height:13px}#islands{bottom:33px;right:12px;width:124px;height:78px}#islands span{font-size:11px;top:5px;left:7px}#credits{right:12px;font-size:9px}#scale{font-size:9px}#panel{padding:40px 22px 25px}.mega,.about{display:block}.mega .intro{display:block}.mega .intro p{max-width:none;margin:0 0 14px}.mega h3,.about h3{margin:30px 0 17px}.item{font-size:16px}.opt span{font-size:11px}#query{font-size:17px}.pill{font-size:15px;padding:11px 20px}#detail{bottom:14px;top:auto;left:12px;max-height:55%;width:calc(100% - 24px);padding:14px 18px}#detail h2{font-size:22px;margin:0 0 4px}
+html[lang=ja] #detail h2{margin-block:2px}#detail .result{margin:10px 0;padding:9px 0}.result b{font-size:23px}.rank{padding:4px 0}#tip{display:none}#toast,#hint{font-size:12px;width:max-content}#detail:not([hidden])~*{visibility:hidden}}
 @media(max-height:545px){#islands,#places{display:none}#legend{padding:10px 12px;width:310px}#legend .ends{display:none}#controls{gap:3px;top:4px}#controls button{height:30px}#detail{top:8px;bottom:auto;width:45%;max-height:93%}}
 @media(min-width:801px){#legend{width:min(386px,45vw)}}
 @media(max-width:800px) and (min-height:546px){
@@ -343,7 +343,7 @@ html[lang=ja] #detail h2{margin-block:4px}#detail .result{margin:10px 0;padding:
 #islands:hover,#islands:focus-visible{border-color:#6b6d7f;box-shadow:var(--shadow)}
 #islands span{background:var(--sea)}
 @media(min-width:801px) and (max-width:920px){
- nav{gap:clamp(12px,1.9vw,18px)}
+ nav{gap:clamp(11px,1.65vw,16px)}
  nav button{font-size:14px;gap:7px;white-space:nowrap}
  #language{font-size:13px}
 }
