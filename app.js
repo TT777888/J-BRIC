@@ -14,7 +14,12 @@ const short=i=>[T('Overall','総合'),T('Social','社会'),T('Economic','経済'
 const grade=k=>[T('Very low','最下位水準'),T('Low','下位水準'),T('Moderate','中央水準'),T('High','上位水準'),T('Very high','最上位水準')][k-1];
 const unit=()=>lang?({'per 10,000':'／万人','per 1,000 households':'戸／千世帯','per km':'箇所／km','cars/household':'台／世帯','¥1,000':'千円'}[layers[layer].unit]||layers[layer].unit):layers[layer].unit;
 const num=(x,n=3)=>x.toLocaleString('en-US',{maximumFractionDigits:n});
-const val=(x,i=layer)=>{let u=i===layer?unit():'';return num(x,i<5?4:i===28?4:3)+(u==='%'?'%':u?' '+u:'')};
+const val=(x,i=layer)=>{
+ const u=i===layer?unit():'';
+ // For S3, keep a fourth decimal when three digits would look like a class break.
+ const nearCut=layers[i].id==='S3' && layers[i].bounds.some(b=>Math.round(x*1000)===b*1000);
+ return num(x,i<5||i===28||nearCut?4:3)+(u==='%'?'%':u?' '+u:'');
+};
 const dot=k=>'<i class="dot" style="--color:'+palette[k-1]+'"></i>';
 const cls=(k,i=layer)=>lang?layers[i].labels[layers[i].rev?5-k:k-1]:grade(k)+(i>4?' resilience':'');
 const cross='<button class="close" aria-label="Close" data-close>'+icon('close')+'</button>';
@@ -69,16 +74,16 @@ function classRange(m,cuts,i){
  const zeroClass=id==='H6'||id==='C3';
  if(zeroClass&&i===0)return 'x = 0';
  if(id==='H8'&&i===4)return 'x = 100%';
- const leftOwns=j=>id.endsWith('0')||id==='S7'||(id==='S8'&&j===3)||
+ const leftOwns=j=>id.endsWith('0')||id==='S3'||id==='S7'||(id==='S8'&&j===3)||
    (id==='E1'&&j<3)||(zeroClass&&j===0);
- const value=j=>String(cuts[j])+(m.unit==='%'?'%':'');
+ const value=j=>id==='S3'?cuts[j].toFixed(1):String(cuts[j])+(m.unit==='%'?'%':'');
  if(i===0)return 'x '+(leftOwns(0)?'≤':'&lt;')+' '+value(0);
  if(i===4)return 'x '+(leftOwns(3)?'&gt;':'≥')+' '+value(3);
  return value(i-1)+(leftOwns(i-1)?' &lt; ':' ≤ ')+'x'+(leftOwns(i)?' ≤ ':' &lt; ')+value(i);
 }
 function legend(){
  const m=layers[layer],digits=layer<=4||m.id==='E2'||m.id==='E5'?3:2;
- const bounds=legendCuts(m).map(x=>x.toLocaleString('en-US',{maximumFractionDigits:digits,useGrouping:false}));
+ const bounds=legendCuts(m).map(x=>m.id==='S3'?x.toFixed(1):x.toLocaleString('en-US',{maximumFractionDigits:digits,useGrouping:false}));
  $('legend').innerHTML='<div class="legendtop"><span class="label">'+(layer<5?T('Resilience score','レジリエンス得点'):T('Indicator value','指標値'))+(unit()?' · '+unit():'')+'</span><button data-open="info">'+T('Map key','凡例')+icon('info')+'</button></div>'+
  '<div id="swatches">'+[0,1,2,3,4].map(i=>{const k=m.rev?5-i:i+1;return '<button aria-label="'+cls(k)+'" aria-pressed="'+(filter===k)+'" data-level="'+k+'" style="--color:'+palette[k-1]+'" class="'+(filter===k?'active':filter?'dim':'')+'"></button>'}).join('')+
  '</div><div class="ticks">'+bounds.map((x,i)=>'<span style="left:'+20*(i+1)+'%">'+x+'</span>').join('')+'</div><div class="ends" id="ends"></div>';
